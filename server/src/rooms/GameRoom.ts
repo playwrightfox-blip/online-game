@@ -1,19 +1,18 @@
 import { Room, Client } from "colyseus";
 import { Schema, MapSchema, type } from "@colyseus/schema";
-import { TICK_RATE } from "@game/shared";
+import { TICK_RATE, stepMovement, START_MAP } from "@game/shared";
 
 // One player's synced state — keep minimal (only what clients render).
 export class Player extends Schema {
   @type("number") x = 0;
   @type("number") y = 0;
+  @type("string") map = START_MAP; // which map/zone the player is in
 }
 
 // Whole-room synced state.
 export class GameState extends Schema {
   @type({ map: Player }) players = new MapSchema<Player>();
 }
-
-const SPEED = 200; // pixels per second
 
 export class GameRoom extends Room<{ state: GameState }> {
   // Latest input per player — server-only, intentionally NOT synced.
@@ -36,10 +35,10 @@ export class GameRoom extends Room<{ state: GameState }> {
     this.state.players.forEach((player, sessionId) => {
       const input = this.inputs.get(sessionId);
       if (!input) return;
-      player.x += input.dx * SPEED * dt;
-      player.y += input.dy * SPEED * dt;
+      stepMovement(player, input, dt);
     });
   }
+
 
   onJoin(client: Client) {
     const player = new Player();
