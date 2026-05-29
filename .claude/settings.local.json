@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(node --version)",
+      "PowerShell(npm --version)",
+      "PowerShell($root = \"c:\\\\Users\\\\Jeffery\\\\GDrive\\\\My Drive\\\\Documents\\\\Coding\\\\online-game\"; Write-Output \"=== TOP-LEVEL \\(with hidden\\) ===\"; Get-ChildItem -Force $root | Select-Object Name, Mode; Write-Output \"`n=== .git exists? ===\"; Test-Path \"$root\\\\.git\"; Write-Output \"`n=== shared/src ===\"; if\\(Test-Path \"$root\\\\shared\\\\src\"\\){\"exists\"}else{\"MISSING\"}; Write-Output \"=== server/src/rooms ===\"; if\\(Test-Path \"$root\\\\server\\\\src\\\\rooms\"\\){\"exists\"}else{\"MISSING\"}; Write-Output \"=== client/src ===\"; if\\(Test-Path \"$root\\\\client\\\\src\"\\){\"exists\"}else{\"MISSING\"})"
+    ]
+  }
+}
