@@ -9,10 +9,9 @@
     "forceConsistentCasingInFileNames": true,
     "experimentalDecorators": true,
     "useDefineForClassFields": false,
-    "baseUrl": ".",
     "paths": {
-      "@game/shared": ["shared/src/index.ts"],
-      "@game/shared/*": ["shared/src/*"]
+      "@game/shared": ["./shared/src/index.ts"],
+      "@game/shared/*": ["./shared/src/*"]
     }
   }
 }

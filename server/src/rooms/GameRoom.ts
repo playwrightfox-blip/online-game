@@ -15,7 +15,7 @@ export class GameState extends Schema {
 
 const SPEED = 200; // pixels per second
 
-export class GameRoom extends Room<GameState> {
+export class GameRoom extends Room<{ state: GameState }> {
   // Latest input per player — server-only, intentionally NOT synced.
   private inputs = new Map<string, { dx: number; dy: number }>();
 
